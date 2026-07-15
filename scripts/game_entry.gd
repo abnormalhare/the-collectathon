@@ -1,8 +1,14 @@
 extends Node2D
 
-var curr_area: GameArea = null
+var curr_area: GameWorld = null
+var world_color := Vector4()
 
 const SCREEN_SIZE := 480.0
+
+func set_world_color(color: Vector4):
+	world_color = color
+	curr_area.tiles.material.set_shader_parameter("tint_color", world_color)
+	RenderingServer.set_default_clear_color(Color(world_color.x, world_color.y, world_color.z, world_color.w) * 0.5)
 
 func load_area(area_name: String, area_start: String) -> Error:
 	if not area_name or not area_start: 
@@ -19,16 +25,22 @@ func load_area(area_name: String, area_start: String) -> Error:
 		remove_child(curr_area)
 	
 	curr_area = area.instantiate()
-	curr_area.player = $Player
 	add_child(curr_area)
 	
 	var pos: StartPos = null
+	var color: Vector4
 	for obj in get_tree().get_nodes_in_group("StartPos"):
-		if obj.name == area_start and "start_pos" in obj:
-			pos = obj.start_pos
-	if pos == null:
-		assert(false, "StartPos %s @ %s does not exist!" % [area_start, area_name])
-		return Error.ERR_BUG
+		if obj.name == area_start:
+			if "start_pos" in obj:
+				pos = obj.start_pos
+			else:
+				assert(false, "StartPos %s @ %s does not exist!" % [area_start, area_name])
+				return Error.ERR_BUG
+			if "color" in obj:
+				color = obj.color
+			break
+	if color != null:
+		set_world_color(color)
 	
 	$Player.transition(pos.global_position)
 	return Error.OK
@@ -51,4 +63,8 @@ func get_player_chunk_pos() -> Vector2i:
 func _process(_delta: float) -> void:
 	var player_chunk_pos := get_player_chunk_pos()
 	var next_camera_pos := Vector2(player_chunk_pos.x * SCREEN_SIZE + SCREEN_SIZE / 2, player_chunk_pos.y * SCREEN_SIZE + SCREEN_SIZE / 2)
-	$Camera.position = next_camera_pos
+	if next_camera_pos != $Camera.position:
+		print(player_chunk_pos)
+		$Camera.position = next_camera_pos
+		var next_color = curr_area.colors.get(player_chunk_pos, world_color)
+		set_world_color(next_color)

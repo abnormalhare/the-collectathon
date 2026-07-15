@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bukpdb5n7ijtq"]
+
+[ext_resource type="Shader" uid="uid://crakb0qrya5iy" path="res://scenes/worlds/std_world.gdshader" id="1_wvbvs"]
+
+[resource]
+shader = ExtResource("1_wvbvs")
+shader_parameter/tint_color = Color(1, 0.3, 0.1, 1)

@@ -98,6 +98,8 @@ func do_gravity():
 
 func state_idle(_delta: float):
 	turning = false
+	if not jump:
+		holding = false
 	
 	if is_moving():
 		state = PlayerState.RUN
