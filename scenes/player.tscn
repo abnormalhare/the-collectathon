@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bjhs330e1v0lu"]
+
+[ext_resource type="Script" uid="uid://dh8gbl5x4lwp4" path="res://scripts/player.gd" id="1_3vyb7"]
+[ext_resource type="Texture2D" uid="uid://cccm827k5qg6j" path="res://icon.svg" id="2_g2els"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wttk6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_g2els")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wttk6"]
+
+[node name="Player" type="CharacterBody2D" unique_id=363434976]
+collision_mask = 2
+script = ExtResource("1_3vyb7")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=741801986]
+scale = Vector2(0.13728613, 0.2589952)
+sprite_frames = SubResource("SpriteFrames_wttk6")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=345008575]
+scale = Vector2(0.8406122, 1.6228712)
+shape = SubResource("RectangleShape2D_wttk6")

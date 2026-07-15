@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://d16frqfeepfb"]
+
+[ext_resource type="Script" uid="uid://bohiyayr030j8" path="res://scripts/objects/start_pos.gd" id="1_wyqeh"]
+
+[node name="StartPos" type="Marker2D" unique_id=941078153]
+script = ExtResource("1_wyqeh")
