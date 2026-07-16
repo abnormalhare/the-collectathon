@@ -1,0 +1,7 @@
+- Zelda-like inventory
+
+Items
+ - Reward that slowly hurts/gets worse for you like a curse
+
+Areas
+ - monster (maybe slowly) chases you

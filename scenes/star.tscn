@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bpr0q4f81tvov"]
+
+[ext_resource type="Script" uid="uid://dpf3cmhquarav" path="res://scripts/star.gd" id="1_ef0hr"]
+[ext_resource type="Material" uid="uid://bukpdb5n7ijtq" path="res://assets/tile_material.tres" id="1_j6vao"]
+[ext_resource type="Texture2D" uid="uid://bgwe1ika26du2" path="res://assets/star.png" id="2_ef0hr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wttk6"]
+size = Vector2(32, 32)
+
+[node name="Star" type="Area2D" unique_id=1135961907]
+collision_layer = 2
+script = ExtResource("1_ef0hr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=263282996]
+visible = false
+shape = SubResource("RectangleShape2D_wttk6")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=175576120]
+texture_filter = 1
+material = ExtResource("1_j6vao")
+position = Vector2(-5.364418e-07, -4.7683716e-07)
+scale = Vector2(2, 1.9999999)
+texture = ExtResource("2_ef0hr")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

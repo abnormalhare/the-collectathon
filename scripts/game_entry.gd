@@ -2,13 +2,51 @@ extends Node2D
 
 var curr_area: GameWorld = null
 var world_color := Vector4()
+var end_colors := false
 
 const SCREEN_SIZE := 480.0
 
-func set_world_color(color: Vector4):
+var end_color_timer := 0.0
+const end_color_timer_loop := 4.5
+const end_color_timer_cycle := end_color_timer_loop / 3
+func do_end_color(delta: float):
+	print("test")
+	end_color_timer += delta
+	if end_color_timer >= end_color_timer_loop:
+		end_color_timer -= end_color_timer_loop
+	
+	var red := 0.0
+	var green := 0.0
+	var blue := 0.0
+	
+	if   end_color_timer < end_color_timer_cycle * 1:
+		var cycle = end_color_timer
+		red = 1.0
+		green = cycle / end_color_timer_cycle
+		blue = 1.0 - (cycle / end_color_timer_cycle)
+	elif end_color_timer < end_color_timer_cycle * 2:
+		var cycle = end_color_timer - end_color_timer_cycle * 1
+		red = 1.0 - (cycle / end_color_timer_cycle)
+		green = 1.0
+		blue = cycle / end_color_timer_cycle
+	elif end_color_timer < end_color_timer_cycle * 3:
+		var cycle = end_color_timer - end_color_timer_cycle * 2
+		red = cycle / end_color_timer_cycle
+		green = 1.0 - (cycle / end_color_timer_cycle)
+		blue = 1.0
+	_set_world_color(Vector4(red, green, blue, 1))
+
+func _set_world_color(color: Vector4):
 	world_color = color
 	curr_area.tiles.material.set_shader_parameter("tint_color", world_color)
 	RenderingServer.set_default_clear_color(Color(world_color.x, world_color.y, world_color.z, world_color.w) * 0.5)
+
+func set_world_color(delta: float, color: Vector4):
+	if color == Vector4.ZERO:
+		end_colors = true
+		do_end_color(delta)
+	else:
+		_set_world_color(color)
 
 func load_area(area_name: String, area_start: String) -> Error:
 	if not area_name or not area_start: 
@@ -40,7 +78,7 @@ func load_area(area_name: String, area_start: String) -> Error:
 				color = obj.color
 			break
 	if color != null:
-		set_world_color(color)
+		set_world_color(0, color)
 	
 	$Player.transition(pos.global_position)
 	return Error.OK
@@ -60,11 +98,13 @@ func get_player_chunk_pos() -> Vector2i:
 	
 	return player_chunk_pos
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	var player_chunk_pos := get_player_chunk_pos()
 	var next_camera_pos := Vector2(player_chunk_pos.x * SCREEN_SIZE + SCREEN_SIZE / 2, player_chunk_pos.y * SCREEN_SIZE + SCREEN_SIZE / 2)
-	if next_camera_pos != $Camera.position:
-		print(player_chunk_pos)
-		$Camera.position = next_camera_pos
+	if next_camera_pos != $Camera.position or end_colors:
 		var next_color = curr_area.colors.get(player_chunk_pos, world_color)
-		set_world_color(next_color)
+		set_world_color(delta, next_color)
+		
+	if next_camera_pos != $Camera.position:
+		$Camera.position = next_camera_pos
+		print(player_chunk_pos)
