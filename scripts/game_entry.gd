@@ -3,6 +3,7 @@ extends Node2D
 var curr_area: GameWorld = null
 var world_color := Vector4()
 var end_colors := false
+var camera_can_move := true
 
 const SCREEN_SIZE := 480.0
 
@@ -98,13 +99,21 @@ func get_player_chunk_pos() -> Vector2i:
 	
 	return player_chunk_pos
 
+func should_move_camera(pos: Vector2) -> bool:
+	if not camera_can_move: return false
+	return pos != $Camera.position
+
 func _process(delta: float) -> void:
 	var player_chunk_pos := get_player_chunk_pos()
 	var next_camera_pos := Vector2(player_chunk_pos.x * SCREEN_SIZE + SCREEN_SIZE / 2, player_chunk_pos.y * SCREEN_SIZE + SCREEN_SIZE / 2)
-	if next_camera_pos != $Camera.position or end_colors:
+	if should_move_camera(next_camera_pos) or end_colors:
 		var next_color = curr_area.colors.get(player_chunk_pos, world_color)
 		set_world_color(delta, next_color)
 		
-	if next_camera_pos != $Camera.position:
+	if should_move_camera(next_camera_pos):
 		$Camera.position = next_camera_pos
 		print(player_chunk_pos)
+
+
+func _on_player_stop_camera() -> void:
+	camera_can_move = false

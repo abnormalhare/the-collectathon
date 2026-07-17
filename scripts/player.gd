@@ -1,12 +1,15 @@
 extends CharacterBody2D
 class_name Player
 
+signal stop_camera()
+
 enum PlayerState {
 	IDLE,
 	RUN,
 	FALL,
 	JUMP,
 	WALL_JUMP,
+	DIE,
 }
 
 var state := PlayerState.IDLE
@@ -88,21 +91,6 @@ func process_x_movement(max_speed: float):
 	if abs(velocity.x) > max_speed:
 		velocity.x = max_speed * held_dir
 
-var timer := 0.0
-func _physics_process(delta: float) -> void:
-	get_actions()
-	var temp_state := state
-	match state:
-		PlayerState.IDLE: state_idle()
-		PlayerState.RUN:  state_run()
-		PlayerState.JUMP: state_jump()
-		PlayerState.FALL: state_fall()
-		PlayerState.WALL_JUMP: state_wall_jump()
-	
-	timer += delta
-	if temp_state != state:
-		timer = 0.0
-
 func get_friction() -> float:
 	return ground_friction if is_on_floor() else air_friction
 
@@ -119,6 +107,26 @@ func do_gravity():
 func set_anim_dir():
 	if motion_dir() != 0:
 		$AnimatedSprite2D.flip_h = motion_dir() == -1
+
+func set_state(new_state: PlayerState):
+	state = new_state
+	timer = 0.0
+
+var timer := 0.0
+func _physics_process(delta: float) -> void:
+	get_actions()
+	var temp_state := state
+	match state:
+		PlayerState.IDLE: state_idle()
+		PlayerState.RUN:  state_run()
+		PlayerState.JUMP: state_jump()
+		PlayerState.FALL: state_fall()
+		PlayerState.WALL_JUMP: state_wall_jump()
+		PlayerState.DIE: state_die()
+	
+	timer += delta
+	if temp_state != state:
+		timer = 0.0
 
 func state_idle():
 	turning = false
@@ -229,6 +237,23 @@ func state_wall_jump():
 	do_friction()
 	move_and_slide()
 
+const death_accel := 50.0
+const death_vel := -250.0
+func state_die():
+	print(timer)
+	if timer > 2.0:
+		get_tree().reload_current_scene()
+	
+	if timer == 0.0:
+		stop_camera.emit()
+		collision_mask &= ~2
+		$Hurtbox.collision_mask &= ~4
+		velocity.x = 0
+		velocity.y = death_vel
+	else:
+		velocity.y += death_accel
+	
+	move_and_slide()
 
 func _on_wall_jump_right_body_entered(body: Node2D) -> void:
 	if body.is_class("TileMapLayer"):
@@ -238,3 +263,8 @@ func _on_wall_jump_right_body_entered(body: Node2D) -> void:
 func _on_wall_jump_left_body_entered(body: Node2D) -> void:
 	if body.is_class("TileMapLayer"):
 		wall_jump_dir = 1
+
+
+func _on_hurtbox_body_entered(body: Node2D) -> void:
+	if body.is_class("TileMapLayer"):
+		set_state(PlayerState.DIE)

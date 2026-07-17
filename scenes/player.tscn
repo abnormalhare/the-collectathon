@@ -21,6 +21,9 @@ size = Vector2(16.654528, 19.101948)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hr846"]
 size = Vector2(4, 19)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_crynq"]
+size = Vector2(11, 23)
+
 [node name="Player" type="CharacterBody2D" unique_id=363434976]
 collision_mask = 2
 script = ExtResource("1_3vyb7")
@@ -33,7 +36,7 @@ scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_wttk6")
 animation = &"idle"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=345008575]
+[node name="Hitbox" type="CollisionShape2D" parent="." unique_id=345008575]
 position = Vector2(0, 0.5)
 scale = Vector2(0.8406122, 1.6228712)
 shape = SubResource("RectangleShape2D_wttk6")
@@ -52,5 +55,13 @@ collision_mask = 2
 position = Vector2(-9, 0)
 shape = SubResource("RectangleShape2D_hr846")
 
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1368260552]
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1787298462]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_crynq")
+
 [connection signal="body_entered" from="WallJumpRight" to="." method="_on_wall_jump_right_body_entered"]
 [connection signal="body_entered" from="WallJumpLeft" to="." method="_on_wall_jump_left_body_entered"]
+[connection signal="body_entered" from="Hurtbox" to="." method="_on_hurtbox_body_entered"]

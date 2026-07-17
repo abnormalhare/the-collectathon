@@ -11,3 +11,5 @@ position = Vector2(242, 239)
 
 [node name="Camera" type="Camera2D" parent="." unique_id=1860522689]
 position = Vector2(240, 240)
+
+[connection signal="stop_camera" from="Player" to="." method="_on_player_stop_camera"]
