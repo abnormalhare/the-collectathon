@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://bukpdb5n7ijtq"]
 
-[ext_resource type="Shader" uid="uid://crakb0qrya5iy" path="res://scenes/worlds/std_world.gdshader" id="1_wvbvs"]
+[ext_resource type="Shader" uid="uid://crakb0qrya5iy" path="res://assets/world.gdshader" id="1_wvbvs"]
 
 [resource]
 shader = ExtResource("1_wvbvs")

@@ -240,7 +240,6 @@ func state_wall_jump():
 const death_accel := 50.0
 const death_vel := -250.0
 func state_die():
-	print(timer)
 	if timer > 2.0:
 		get_tree().reload_current_scene()
 	

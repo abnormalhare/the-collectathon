@@ -1,4 +1,7 @@
 extends Area2D
+class_name Star
+
+signal update_star_count()
 
 var end_movement := Vector2.ZERO
 var collected := false
@@ -20,3 +23,5 @@ func _on_body_entered(body: Node2D) -> void:
 	if body is CharacterBody2D:
 		collected = true
 		end_movement = Vector2(global_position.x, global_position.y - 30.0)
+		Save.collect_star(name)
+		update_star_count.emit()

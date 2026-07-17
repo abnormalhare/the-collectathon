@@ -43,7 +43,7 @@ func _set_world_color(color: Vector4):
 	RenderingServer.set_default_clear_color(Color(world_color.x, world_color.y, world_color.z, world_color.w) * 0.5)
 
 func set_world_color(delta: float, color: Vector4):
-	if color == Vector4.ZERO:
+	if color.w == 2.0:
 		end_colors = true
 		do_end_color(delta)
 	else:
@@ -78,15 +78,19 @@ func load_area(area_name: String, area_start: String) -> Error:
 			if "color" in obj:
 				color = obj.color
 			break
+
 	if color != null:
 		set_world_color(0, color)
+	else:
+		var player_chunk_pos := get_player_chunk_pos()
+		set_world_color(0, curr_area.colors.get(player_chunk_pos, world_color))
 	
 	$Player.transition(pos.global_position)
 	return Error.OK
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	load_area("std_world", "Start")
+	load_area("world1", "Start")
 
 func get_player_chunk_pos() -> Vector2i:
 	var player_pos: Vector2 = $Player.position

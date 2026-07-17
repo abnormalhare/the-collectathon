@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://mui1h3ert6eg"]
+
+[ext_resource type="Script" uid="uid://q7u0pgrqovld" path="res://respawn_point.gd" id="1_sswik"]
+[ext_resource type="Script" uid="uid://bohiyayr030j8" path="res://scripts/objects/start_pos.gd" id="2_vldjm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wttk6"]
+size = Vector2(16, 16)
+
+[node name="RespawnPoint" type="Node2D" unique_id=108383224]
+script = ExtResource("1_sswik")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=994997233]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2111469165]
+shape = SubResource("RectangleShape2D_wttk6")
+
+[node name="StartPos" type="Marker2D" parent="." unique_id=1928627537]
+script = ExtResource("2_vldjm")
+metadata/_custom_type_script = "uid://bohiyayr030j8"
