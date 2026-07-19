@@ -49,21 +49,22 @@ func set_world_color(delta: float, color: Vector4):
 	else:
 		_set_world_color(color)
 
-func load_area(area_name: String, area_start: String) -> Error:
+func load_area(area_name: String, area_start: String) -> Vector2:
 	if not area_name or not area_start: 
 		assert(false, "Please put a name and start position")
-		return Error.ERR_CANT_RESOLVE
+		return Vector2()
 	
 	var area: PackedScene = load("res://scenes/worlds/%s.tscn" % area_name)
 	if area == null:
 		assert(false, "Can't load %s" % area_name)
-		return Error.ERR_CANT_OPEN
+		return Vector2()
 	
 	if curr_area != null:
 		curr_area.queue_free()
 		remove_child(curr_area)
 	
 	curr_area = area.instantiate()
+	curr_area.set_respawn_point.connect(set_respawn_point)
 	add_child(curr_area)
 	
 	var pos: StartPos = null
@@ -74,7 +75,7 @@ func load_area(area_name: String, area_start: String) -> Error:
 				pos = obj.start_pos
 			else:
 				assert(false, "StartPos %s @ %s does not exist!" % [area_start, area_name])
-				return Error.ERR_BUG
+				return Vector2()
 			if "color" in obj:
 				color = obj.color
 			break
@@ -85,12 +86,15 @@ func load_area(area_name: String, area_start: String) -> Error:
 		var player_chunk_pos := get_player_chunk_pos()
 		set_world_color(0, curr_area.colors.get(player_chunk_pos, world_color))
 	
-	$Player.transition(pos.global_position)
-	return Error.OK
+	return pos.global_position
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	load_area("world1", "Start")
+	var pos := load_area("world1", "Start")
+	if Save.respawn_location != Vector2.ZERO:
+		$Player.transition(Save.respawn_location)
+	else:
+		$Player.transition(pos)
 
 func get_player_chunk_pos() -> Vector2i:
 	var player_pos: Vector2 = $Player.position
@@ -121,3 +125,6 @@ func _process(delta: float) -> void:
 
 func _on_player_stop_camera() -> void:
 	camera_can_move = false
+
+func set_respawn_point(pos: Vector2) -> void:
+	Save.respawn_location = pos

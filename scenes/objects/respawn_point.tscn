@@ -15,5 +15,8 @@ script = ExtResource("1_sswik")
 shape = SubResource("RectangleShape2D_wttk6")
 
 [node name="StartPos" type="Marker2D" parent="." unique_id=1928627537]
+position = Vector2(0, 8)
 script = ExtResource("2_vldjm")
 metadata/_custom_type_script = "uid://bohiyayr030j8"
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
