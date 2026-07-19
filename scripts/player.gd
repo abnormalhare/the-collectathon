@@ -48,6 +48,10 @@ var wall_jump_dir := 0
 var already_jumped := false
 var already_wall_jumped := false
 
+# GameWorld.kill_player() ->
+func kill():
+	set_state(PlayerState.DIE)
+
 func transition(pos: Vector2):
 	position = pos
 

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://20nnv10ux3c7"]
+
+[ext_resource type="Script" uid="uid://o6op0aoovvaa" path="res://scripts/objects/death_plane.gd" id="1_32amn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wttk6"]
+size = Vector2(16, 16)
+
+[node name="DeathPlane" type="Node2D" unique_id=1776271318]
+script = ExtResource("1_32amn")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1970552916]
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2044895250]
+shape = SubResource("RectangleShape2D_wttk6")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_body_entered"]

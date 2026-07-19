@@ -64,7 +64,7 @@ func load_area(area_name: String, area_start: String) -> Vector2:
 		remove_child(curr_area)
 	
 	curr_area = area.instantiate()
-	curr_area.set_respawn_point.connect(set_respawn_point)
+	curr_area.player = $Player
 	add_child(curr_area)
 	
 	var pos: StartPos = null
@@ -125,6 +125,3 @@ func _process(delta: float) -> void:
 
 func _on_player_stop_camera() -> void:
 	camera_can_move = false
-
-func set_respawn_point(pos: Vector2) -> void:
-	Save.respawn_location = pos
